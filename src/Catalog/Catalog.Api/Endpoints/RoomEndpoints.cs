@@ -19,7 +19,10 @@ public static class RoomEndpoints
         {
             var result = await service.GetAllAsync(ct);
             return Results.Ok(result);
-        });
+        })
+            .WithName("GetRooms")
+            .WithSummary("Get all rooms")
+            .WithDescription("Returns a list of all rooms.");
 
         // GET /api/rooms/{id}
         group.MapGet("/{id:int}", async (
@@ -32,7 +35,10 @@ public static class RoomEndpoints
             return result is null
                 ? Results.NotFound()
                 : Results.Ok(result);
-        });
+        })
+            .WithName("GetRoom")
+            .WithSummary("Get a room")
+            .WithDescription("Returns a specific room by its ID.");
 
         // POST /api/rooms
         group.MapPost("/", async (
@@ -47,23 +53,15 @@ public static class RoomEndpoints
                 request.Description
             );
 
-            try
-            {
-                var result = await service.CreateAsync(dto, ct);
+            var result = await service.CreateAsync(dto, ct);
 
-                return Results.Created(
-                    $"/api/rooms/{result.Id}",
-                    result);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return Results.Conflict(new { message = ex.Message });
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return Results.NotFound(new { message = ex.Message });
-            }
-        });
+            return Results.Created(
+            $"/api/rooms/{result.Id}",
+                result);
+        })
+            .WithName("CreateRoom")
+            .WithSummary("Create a room")
+            .WithDescription("Creates a new room.");
 
         // PUT /api/rooms/{id}
         group.MapPut("/{id:int}", async (
@@ -79,24 +77,16 @@ public static class RoomEndpoints
                 request.Description,
                 request.Status
             );
+            
+            var result = await service.UpdateAsync(id, dto, ct);
 
-            try
-            {
-                var result = await service.UpdateAsync(id, dto, ct);
-
-                return result is null
-                    ? Results.NotFound()
-                    : Results.Ok(result);
-            }
-            catch (InvalidOperationException ex)
-            {
-                return Results.Conflict(new { message = ex.Message });
-            }
-            catch (KeyNotFoundException ex)
-            {
-                return Results.NotFound(new { message = ex.Message });
-            }
-        });
+            return result is null
+                ? Results.NotFound()
+                : Results.Ok(result);
+        })
+            .WithName("UpdateRoom") 
+            .WithSummary("Update a room")
+            .WithDescription("Updates an existing room.");
 
         // DELETE /api/rooms/{id}
         group.MapDelete("/{id:int}", async (
@@ -109,6 +99,9 @@ public static class RoomEndpoints
             return deleted
                 ? Results.NoContent()
                 : Results.NotFound();
-        });
+        })
+            .WithName("DeleteRoom")
+            .WithSummary("Delete a room")
+            .WithDescription("Deletes an existing room.");
     }
 }

@@ -1,4 +1,4 @@
-@Host = http://localhost:5272
+@Host = http://localhost:8080
 
 ### Create Room Type
 POST {{Host}}/api/room-types
@@ -41,7 +41,7 @@ Content-Type: application/json
 
 {
   "number": "102",
-  "roomTypeId": 2,
+  "roomTypeId": 1,
   "basePricePerNight": 120.00,
   "description": "Standard room"
 }
@@ -51,7 +51,7 @@ PUT {{Host}}/api/rooms/2
 Content-Type: application/json
 
 {
-  "number": "102",
+  "number": "105",
   "roomTypeId": 2,
   "basePricePerNight": 150.00,
   "description": "Updated standard room",
@@ -71,16 +71,6 @@ DELETE {{Host}}/api/rooms/1
 Content-Type: application/json
 
 
-### Create Room
-POST {{Host}}/api/rooms
-Content-Type: application/json
-
-{
-  "number": "",
-  "roomTypeId": 0,
-  "basePricePerNight": -100,
-  "description": ""
-}
 
 
 
