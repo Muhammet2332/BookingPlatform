@@ -1,4 +1,5 @@
 ﻿using Catalog.Application.DTOs.Rooms;
+using Catalog.Api.Contracts.Rooms;
 using Catalog.Application.Services.Interfaces;
 
 namespace Catalog.Api.Endpoints;
@@ -35,10 +36,17 @@ public static class RoomEndpoints
 
         // POST /api/rooms
         group.MapPost("/", async (
-            CreateRoomDto dto,
-            IRoomService service,
-            CancellationToken ct) =>
+    CreateRoomRequest request,
+    IRoomService service,
+    CancellationToken ct) =>
         {
+            var dto = new CreateRoomDto(
+                request.Number,
+                request.RoomTypeId,
+                request.BasePricePerNight,
+                request.Description
+            );
+
             try
             {
                 var result = await service.CreateAsync(dto, ct);
@@ -59,11 +67,19 @@ public static class RoomEndpoints
 
         // PUT /api/rooms/{id}
         group.MapPut("/{id:int}", async (
-            int id,
-            UpdateRoomDto dto,
-            IRoomService service,
-            CancellationToken ct) =>
+    int id,
+    UpdateRoomRequest request,
+    IRoomService service,
+    CancellationToken ct) =>
         {
+            var dto = new UpdateRoomDto(
+                request.Number,
+                request.RoomTypeId,
+                request.BasePricePerNight,
+                request.Description,
+                request.Status
+            );
+
             try
             {
                 var result = await service.UpdateAsync(id, dto, ct);

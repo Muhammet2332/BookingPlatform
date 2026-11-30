@@ -30,6 +30,11 @@ Content-Type: application/json
 GET {{Host}}/api/room-types
 Accept: application/json
 
+
+
+
+
+
 ### Create Room
 POST {{Host}}/api/rooms
 Content-Type: application/json
@@ -64,3 +69,24 @@ Accept: application/json
 ### Deactivate Room
 DELETE {{Host}}/api/rooms/1
 Content-Type: application/json
+
+
+### Create Room
+POST {{Host}}/api/rooms
+Content-Type: application/json
+
+{
+  "number": "",
+  "roomTypeId": 0,
+  "basePricePerNight": -100,
+  "description": ""
+}
+
+
+
+
+### Health Check
+GET {{Host}}/health/live
+
+### Readiness Check
+GET {{Host}}/health/ready
