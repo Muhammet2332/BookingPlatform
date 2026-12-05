@@ -1,0 +1,10 @@
+@Host = http://localhost:5113
+
+
+### get health check liveness
+GET {{Host}}/health/live
+Accept: application/json
+
+### get health check readiness
+GET {{Host}}/health/ready
+Accept: application/json

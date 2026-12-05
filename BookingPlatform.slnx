@@ -1,5 +1,11 @@
 <Solution>
   <Folder Name="/src/" />
+  <Folder Name="/src/Booking/">
+    <Project Path="src/Booking/Booking.Api/Booking.Api.csproj" />
+    <Project Path="src/Booking/Booking.Application/Booking.Application.csproj" />
+    <Project Path="src/Booking/Booking.Domain/Booking.Domain.csproj" />
+    <Project Path="src/Booking/Booking.Infrastructure/Booking.Infrastructure.csproj" />
+  </Folder>
   <Folder Name="/src/Catalog/">
     <Project Path="src/Catalog/Catalog.Api/Catalog.Api.csproj" />
     <Project Path="src/Catalog/Catalog.Application/Catalog.Application.csproj" />
