@@ -28,6 +28,9 @@ namespace Booking.Infrastructure.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
+                    b.Property<Guid?>("AvailabilityReservationId")
+                        .HasColumnType("uuid");
+
                     b.Property<DateOnly>("CheckInDate")
                         .HasColumnType("date");
 
@@ -39,6 +42,14 @@ namespace Booking.Infrastructure.Persistence.Migrations
 
                     b.Property<int>("GuestsCount")
                         .HasColumnType("integer");
+
+                    b.Property<Guid>("IdempotencyKey")
+                        .HasColumnType("uuid");
+
+                    b.Property<string>("RequestFingerprint")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("character varying(64)");
 
                     b.Property<int>("RoomId")
                         .HasColumnType("integer");
@@ -53,6 +64,9 @@ namespace Booking.Infrastructure.Persistence.Migrations
                         .HasColumnType("numeric(18,2)");
 
                     b.HasKey("Id");
+
+                    b.HasIndex("IdempotencyKey")
+                        .IsUnique();
 
                     b.HasIndex("RoomId");
 

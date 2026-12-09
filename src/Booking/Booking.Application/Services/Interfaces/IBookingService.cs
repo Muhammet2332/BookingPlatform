@@ -13,6 +13,7 @@ public interface IBookingService
 
     Task<BookingResponse> CreateAsync(
         CreateBookingRequest request,
+        Guid idempotencyKey,
         CancellationToken cancellationToken = default);
 
     Task<bool> CancelAsync(

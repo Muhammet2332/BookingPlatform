@@ -36,6 +36,18 @@ public class BookingConfiguration : IEntityTypeConfiguration<Booking>
         builder.Property(b => b.CreatedAtUtc)
             .IsRequired();
 
+        builder.Property(b => b.IdempotencyKey)
+            .IsRequired();
+
+        builder.Property(b => b.RequestFingerprint)
+            .HasMaxLength(64)
+            .IsRequired();
+
+        builder.Property(b => b.AvailabilityReservationId);
+
+        builder.HasIndex(b => b.IdempotencyKey)
+            .IsUnique();
+
         builder.HasIndex(b => b.RoomId);
 
         builder.HasIndex(b => new

@@ -1,16 +1,14 @@
+using Booking.Api.Endpoints;
 using Booking.Api.Extensions;
-using Booking.Infrastructure;
 using Booking.Application;
+using Booking.Infrastructure;
 using Booking.Infrastructure.Persistence;
 using Scalar.AspNetCore;
 
 var builder = WebApplication.CreateBuilder(args);
 
-// Services
 builder.Services.AddOpenApi();
-
 builder.Services.AddInfrastructure(builder.Configuration);
-
 builder.Services.AddApplication();
 
 builder.Services
@@ -24,20 +22,19 @@ var app = builder.Build();
 
 app.UseExceptionHandler();
 
-// Middleware
 if (app.Environment.IsDevelopment())
 {
     app.MapOpenApi();
     app.MapScalarApiReference();
 }
 
-// Health Checks
 app.MapHealthChecks("/health/live", new()
 {
     Predicate = _ => false
 });
 
 app.MapHealthChecks("/health/ready");
+app.MapBookingEndpoints();
 
 app.MapGet("/", () => Results.Ok(new
 {
@@ -46,3 +43,7 @@ app.MapGet("/", () => Results.Ok(new
 }));
 
 app.Run();
+
+public partial class Program
+{
+}

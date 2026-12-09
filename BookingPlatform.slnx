@@ -12,4 +12,5 @@
     <Project Path="src/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
     <Project Path="src/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
+  <Project Path="tests/Booking.Tests/Booking.Tests.csproj" />
 </Solution>
