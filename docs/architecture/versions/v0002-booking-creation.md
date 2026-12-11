@@ -4,10 +4,10 @@
 
 - Version: v0002
 - Date: 2026-12-09
-- Status: Implemented
+- Status: Superseded
 - Repository revision: Uncommitted working tree based on `da2f9fa`
 - Supersedes: v0001
-- Superseded by: None
+- Superseded by: v0003
 - Scope: Synchronous Booking creation, Catalog room lookup, Availability reservation contract, persistence, API errors, and automated tests
 
 ## Problem and Goals

@@ -12,7 +12,7 @@ using Microsoft.Extensions.DependencyInjection.Extensions;
 
 namespace Booking.Tests;
 
-internal sealed class BookingApiFactory : WebApplicationFactory<Program>
+internal sealed class BookingApiFactory : WebApplicationFactory<Booking.Api.BookingApiMarker>
 {
     private readonly string _databaseName = $"booking-tests-{Guid.NewGuid():N}";
 

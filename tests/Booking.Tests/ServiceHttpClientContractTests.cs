@@ -80,6 +80,40 @@ public sealed class ServiceHttpClientContractTests
         Assert.Equal(reservationId, result.ReservationId);
     }
 
+    [Fact]
+    public async Task BookingAvailabilityClient_CanReserveThroughTheAvailabilityApi()
+    {
+        using var factory = new AvailabilityApiFactory();
+        using var httpClient = factory.CreateClient();
+        var client = new RoomAvailabilityHttpClient(
+            httpClient,
+            NullLogger<RoomAvailabilityHttpClient>.Instance);
+        var operationId = Guid.NewGuid();
+        var checkIn = DateOnly.FromDateTime(DateTime.UtcNow).AddDays(20);
+
+        var firstResult = await client.ReserveAsync(
+            operationId,
+            41,
+            checkIn,
+            checkIn.AddDays(2));
+        var replayResult = await client.ReserveAsync(
+            operationId,
+            41,
+            checkIn,
+            checkIn.AddDays(2));
+        var conflictResult = await client.ReserveAsync(
+            Guid.NewGuid(),
+            41,
+            checkIn.AddDays(1),
+            checkIn.AddDays(3));
+
+        Assert.True(firstResult.IsAvailable);
+        Assert.True(replayResult.IsAvailable);
+        Assert.False(conflictResult.IsAvailable);
+        Assert.NotNull(firstResult.ReservationId);
+        Assert.Equal(firstResult.ReservationId, replayResult.ReservationId);
+    }
+
     private sealed class StubHttpMessageHandler : HttpMessageHandler
     {
         private readonly Func<HttpRequestMessage, CancellationToken, Task<HttpResponseMessage>> _send;

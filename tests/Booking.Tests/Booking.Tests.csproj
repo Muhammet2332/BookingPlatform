@@ -23,6 +23,8 @@
 	<ProjectReference Include="..\..\src\Booking\Booking.Api\Booking.Api.csproj" />
 	<ProjectReference Include="..\..\src\Booking\Booking.Application\Booking.Application.csproj" />
 	<ProjectReference Include="..\..\src\Booking\Booking.Infrastructure\Booking.Infrastructure.csproj" />
+	<ProjectReference Include="..\..\src\Availability\Availability.Api\Availability.Api.csproj" />
+	<ProjectReference Include="..\..\src\Availability\Availability.Infrastructure\Availability.Infrastructure.csproj" />
   </ItemGroup>
 
 </Project>

@@ -12,5 +12,9 @@
     <Project Path="src/Catalog/Catalog.Domain/Catalog.Domain.csproj" />
     <Project Path="src/Catalog/Catalog.Infrastructure/Catalog.Infrastructure.csproj" />
   </Folder>
+  <Project Path="src/Availability/Availability.Api/Availability.Api.csproj" />
+  <Project Path="src/Availability/Availability.Application/Availability.Application.csproj" />
+  <Project Path="src/Availability/Availability.Domain/Availability.Domain.csproj" />
+  <Project Path="src/Availability/Availability.Infrastructure/Availability.Infrastructure.csproj" />
   <Project Path="tests/Booking.Tests/Booking.Tests.csproj" />
 </Solution>
